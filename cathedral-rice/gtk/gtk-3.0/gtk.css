@@ -1,0 +1,300 @@
+/* Cathedral Gothic — GTK 3 & Thunar Complete Theme Overrides
+ * Obsidian (#0a090d / #0e0d12), Deep Slate (#121017), Antique Silver (#d8d0ca), Oxblood Crimson (#7a1c24 / #c94a56)
+ */
+
+@define-color accent_color #c94a56;
+@define-color accent_bg_color #7a1c24;
+@define-color accent_fg_color #f5efec;
+
+@define-color destructive_color #d94e5a;
+@define-color destructive_bg_color #8f222d;
+@define-color destructive_fg_color #f5efec;
+
+@define-color success_color #86ad97;
+@define-color success_bg_color #3d5c4c;
+@define-color success_fg_color #f5efec;
+
+@define-color warning_color #d4b988;
+@define-color warning_bg_color #755f38;
+@define-color warning_fg_color #f5efec;
+
+@define-color error_color #d94e5a;
+@define-color error_bg_color #8f222d;
+@define-color error_fg_color #f5efec;
+
+@define-color window_bg_color #0e0d12;
+@define-color window_fg_color #d8d0ca;
+
+@define-color view_bg_color #0a090d;
+@define-color view_fg_color #d8d0ca;
+
+@define-color headerbar_bg_color #121017;
+@define-color headerbar_fg_color #e8e2dc;
+@define-color headerbar_border_color rgba(181, 173, 168, 0.16);
+@define-color headerbar_backdrop_color #0c0b10;
+@define-color headerbar_shade_color rgba(0, 0, 0, 0.5);
+
+@define-color card_bg_color #14121a;
+@define-color card_fg_color #d8d0ca;
+@define-color card_shade_color rgba(0, 0, 0, 0.45);
+
+@define-color dialog_bg_color #121017;
+@define-color dialog_fg_color #d8d0ca;
+
+@define-color popover_bg_color #14121a;
+@define-color popover_fg_color #d8d0ca;
+
+@define-color sidebar_bg_color #0c0b10;
+@define-color sidebar_fg_color #cfc7c0;
+@define-color sidebar_backdrop_color #0a090d;
+@define-color sidebar_shade_color rgba(0, 0, 0, 0.35);
+
+@define-color theme_bg_color #0e0d12;
+@define-color theme_fg_color #d8d0ca;
+@define-color theme_base_color #0a090d;
+@define-color theme_text_color #d8d0ca;
+@define-color theme_selected_bg_color #7a1c24;
+@define-color theme_selected_fg_color #f5efec;
+@define-color insensitive_bg_color #111015;
+@define-color insensitive_fg_color #6e6670;
+@define-color borders rgba(181, 173, 168, 0.16);
+
+/* ======================== Base Window & Views ======================== */
+window.background,
+window.thunar {
+    background-color: #0e0d12;
+    color: #d8d0ca;
+}
+
+.view,
+iconview,
+treeview.view,
+textview text {
+    background-color: #0a090d;
+    color: #d8d0ca;
+}
+
+/* Vivid Oxblood Crimson selection (overrides adw-gtk3 25% alpha fade) */
+.view:selected,
+.view:selected:focus,
+iconview:selected,
+iconview:selected:focus,
+treeview.view:selected,
+treeview.view:selected:focus,
+flowbox flowboxchild:selected,
+entry selection,
+.view text selection,
+iconview text selection {
+    background-color: #7a1c24;
+    color: #f5efec;
+    border-radius: 5px;
+}
+
+treeview.view:hover:not(:selected),
+iconview:hover:not(:selected) {
+    background-color: rgba(181, 173, 168, 0.08);
+}
+
+.rubberband,
+rubberband,
+treeview.view rubberband,
+.content-view rubberband {
+    border: 1px solid #c94a56;
+    background-color: rgba(122, 28, 36, 0.28);
+}
+
+/* ======================== Thunar Menubar & Toolbar ======================== */
+window.thunar menubar,
+menubar {
+    background-color: #0d0c11;
+    color: #cfc7c0;
+    border-bottom: 1px solid rgba(181, 173, 168, 0.14);
+    padding: 10px 18px 4px 20px;
+}
+
+menubar > menuitem:hover {
+    background-color: #7a1c24;
+    color: #f5efec;
+    border-radius: 4px;
+}
+
+window.thunar toolbar,
+toolbar {
+    background-color: #121017;
+    color: #d8d0ca;
+    border-bottom: 1px solid rgba(181, 173, 168, 0.16);
+    padding: 4px 16px;
+}
+
+/* Pathbar / Location buttons */
+window.thunar .path-bar button,
+window.thunar toolbar button {
+    background-color: transparent;
+    color: #cfc7c0;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    padding: 4px 8px;
+}
+
+window.thunar .path-bar button:hover,
+window.thunar toolbar button:hover {
+    background-color: rgba(122, 28, 36, 0.35);
+    border-color: rgba(201, 74, 86, 0.45);
+    color: #f5efec;
+}
+
+window.thunar .path-bar button:checked,
+window.thunar .path-bar button.current-dir,
+window.thunar toolbar button:checked,
+window.thunar toolbar button:active {
+    background-color: #7a1c24;
+    border-color: rgba(201, 74, 86, 0.75);
+    color: #f5efec;
+}
+
+/* ======================== Thunar Side Pane (Shortcuts / Tree) ======================== */
+window.thunar .shortcuts-pane,
+window.thunar .shortcuts-pane .view,
+window.thunar .shortcuts-pane treeview.view,
+window.thunar .tree-pane,
+window.thunar .tree-pane .view,
+window.thunar .sidebar,
+window.thunar .sidebar .view,
+placessidebar,
+placessidebar list {
+    background-color: #0c0b10;
+    color: #cfc7c0;
+}
+
+window.thunar paned > separator,
+paned > separator {
+    background-color: rgba(181, 173, 168, 0.16);
+    min-width: 1px;
+    min-height: 1px;
+}
+
+window.thunar .shortcuts-pane treeview.view:selected,
+window.thunar .tree-pane treeview.view:selected,
+placessidebar row:selected {
+    background-color: #7a1c24;
+    color: #f5efec;
+}
+
+/* ======================== Main Content & Tabs ======================== */
+window.thunar .standard-view,
+window.thunar scrolledwindow.standard-view {
+    background-color: #0a090d;
+    border: none;
+}
+
+window.thunar notebook > header,
+notebook > header {
+    background-color: #0c0b10;
+    border-bottom: 1px solid rgba(181, 173, 168, 0.14);
+}
+
+window.thunar notebook > header tab,
+notebook > header tab {
+    background-color: #0d0c11;
+    color: #9e9692;
+    border: 1px solid transparent;
+    border-top: 2px solid transparent;
+    padding: 5px 12px;
+}
+
+window.thunar notebook > header tab:checked,
+notebook > header tab:checked {
+    background-color: #14121a;
+    color: #f5efec;
+    border-color: rgba(181, 173, 168, 0.18);
+    border-top: 2px solid #c94a56;
+}
+
+/* ======================== Entries, Buttons, Menus, Popovers ======================== */
+entry {
+    background-color: #0a090d;
+    color: #f2ece8;
+    border: 1px solid rgba(181, 173, 168, 0.22);
+    border-radius: 5px;
+    caret-color: #c94a56;
+}
+
+entry:focus {
+    background-color: #121017;
+    border-color: #c94a56;
+    box-shadow: 0 0 0 1px rgba(201, 74, 86, 0.35);
+}
+
+button {
+    background-color: #16141d;
+    color: #d8d0ca;
+    border: 1px solid rgba(181, 173, 168, 0.16);
+    border-radius: 5px;
+}
+
+button:hover {
+    background-color: rgba(122, 28, 36, 0.42);
+    border-color: rgba(201, 74, 86, 0.55);
+    color: #f5efec;
+}
+
+button.suggested-action {
+    background-color: #7a1c24;
+    border-color: #c94a56;
+    color: #f5efec;
+}
+
+menu,
+.context-menu,
+popover.background {
+    background-color: #121017;
+    color: #d8d0ca;
+    border: 1px solid rgba(181, 173, 168, 0.22);
+    border-radius: 6px;
+}
+
+menu menuitem:hover {
+    background-color: #7a1c24;
+    color: #f5efec;
+    border-radius: 4px;
+}
+
+menu separator {
+    background-color: rgba(181, 173, 168, 0.14);
+}
+
+/* ======================== Statusbar & Scrollbars ======================== */
+window.thunar statusbar,
+statusbar {
+    background-color: #0c0b10;
+    color: #9e9692;
+    border-top: 1px solid rgba(181, 173, 168, 0.14);
+    padding: 4px 18px 10px 20px;
+}
+
+scrollbar {
+    background-color: transparent;
+}
+
+scrollbar slider {
+    background-color: rgba(181, 173, 168, 0.28);
+    border-radius: 99px;
+    min-width: 6px;
+    min-height: 6px;
+}
+
+scrollbar slider:hover {
+    background-color: rgba(201, 74, 86, 0.72);
+}
+
+scrollbar slider:active {
+    background-color: #c94a56;
+}
+
+tooltip,
+tooltip.background {
+    background-color: #14121a;
+    color: #f2ece8;
+    border: 1px solid rgba(181, 173, 168, 0.25);
+    border-radius: 5px;
+}

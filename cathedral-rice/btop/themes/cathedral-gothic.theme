@@ -1,0 +1,83 @@
+# Cathedral Gothic — btop Theme
+# Obsidian transparent background + Antique Silver + Oxblood Crimson
+
+# Main background, empty for terminal transparency (Kitty glass blur)
+theme[main_bg]=""
+
+# Main text color
+theme[main_fg]="#d8d0ca"
+
+# Title color for boxes
+theme[title]="#f2ece8"
+
+# Highlight color for keyboard shortcuts
+theme[hi_fg]="#c94a56"
+
+# Background color of selected item in processes box
+theme[selected_bg]="#7a1c24"
+
+# Foreground color of selected item in processes box
+theme[selected_fg]="#f5efec"
+
+# Color of inactive/disabled text
+theme[inactive_fg]="#5e5863"
+
+# Misc colors for processes box
+theme[proc_misc]="#b5ada8"
+
+# Box outline colors
+theme[cpu_box]="#8f868c"
+theme[mem_box]="#8f868c"
+theme[net_box]="#8f868c"
+theme[proc_box]="#9c323d"
+
+# Box divider line and small boxes line color
+theme[div_line]="#3a3542"
+
+# Meter background
+theme[meter_bg]="#26222d"
+
+# Temperature graph colors (slate silver -> antique brass -> crimson)
+theme[temp_start]="#8fb5bd"
+theme[temp_mid]="#d4b988"
+theme[temp_end]="#d94e5a"
+
+# CPU graph colors (silver slate -> velvet rose -> crimson)
+theme[cpu_start]="#93a3c2"
+theme[cpu_mid]="#b87da0"
+theme[cpu_end]="#d94e5a"
+
+# Mem/Disk free meter
+theme[free_start]="#6a8a78"
+theme[free_mid]="#86ad97"
+theme[free_end]="#a8c9b6"
+
+# Mem/Disk cached meter
+theme[cached_start]="#6f7d99"
+theme[cached_mid]="#93a3c2"
+theme[cached_end]="#b5ada8"
+
+# Mem/Disk available meter
+theme[available_start]="#b89b6a"
+theme[available_mid]="#d4b988"
+theme[available_end]="#e8d4ad"
+
+# Mem/Disk used meter
+theme[used_start]="#7a1c24"
+theme[used_mid]="#a8323e"
+theme[used_end]="#d94e5a"
+
+# Download graph colors
+theme[download_start]="#6d8f96"
+theme[download_mid]="#93a3c2"
+theme[download_end]="#d8d0ca"
+
+# Upload graph colors
+theme[upload_start]="#7a1c24"
+theme[upload_mid]="#b87da0"
+theme[upload_end]="#d94e5a"
+
+# Process box color gradient
+theme[process_start]="#b5ada8"
+theme[process_mid]="#c94a56"
+theme[process_end]="#d94e5a"

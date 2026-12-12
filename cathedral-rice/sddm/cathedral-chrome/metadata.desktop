@@ -1,0 +1,16 @@
+[SddmGreeterTheme]
+Name=Cathedral Liquid Chrome
+Description=Dark Gothic Cathedral SDDM theme with 3D molten liquid-chrome frames synced with Hypr-chrome-border, Waybar, Quickshell, Rofi and Hyprlock.
+Author=bonga
+Copyright=(c) 2026 bonga
+License=MIT
+Type=sddm-theme
+Version=1.0
+Website=
+Screenshot=
+MainScript=Main.qml
+ConfigFile=theme.conf
+TranslationsDirectory=translations
+Theme-Id=cathedral-chrome
+Theme-API=2.0
+QtVersion=6

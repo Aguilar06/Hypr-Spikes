@@ -1,0 +1,56 @@
+/* Cathedral Gothic — GTK 4 / libadwaita Palette Overrides
+ * Obsidian (#0c0b10), Deep Slate (#141219), Antique Silver (#d8d0ca), Oxblood Crimson (#7a1c24 / #a8323e)
+ */
+
+@define-color accent_color #c94a56;
+@define-color accent_bg_color #7a1c24;
+@define-color accent_fg_color #f5efec;
+
+@define-color destructive_color #d94e5a;
+@define-color destructive_bg_color #8f222d;
+@define-color destructive_fg_color #f5efec;
+
+@define-color success_color #86ad97;
+@define-color success_bg_color #3d5c4c;
+@define-color success_fg_color #f5efec;
+
+@define-color warning_color #d4b988;
+@define-color warning_bg_color #755f38;
+@define-color warning_fg_color #f5efec;
+
+@define-color error_color #d94e5a;
+@define-color error_bg_color #8f222d;
+@define-color error_fg_color #f5efec;
+
+@define-color window_bg_color #0e0d12;
+@define-color window_fg_color #d8d0ca;
+
+@define-color view_bg_color #0a090d;
+@define-color view_fg_color #d8d0ca;
+
+@define-color headerbar_bg_color #121017;
+@define-color headerbar_fg_color #e8e2dc;
+@define-color headerbar_border_color rgba(181, 173, 168, 0.14);
+@define-color headerbar_backdrop_color #0d0c11;
+@define-color headerbar_shade_color rgba(0, 0, 0, 0.45);
+
+@define-color card_bg_color #14121a;
+@define-color card_fg_color #d8d0ca;
+@define-color card_shade_color rgba(0, 0, 0, 0.45);
+
+@define-color dialog_bg_color #121017;
+@define-color dialog_fg_color #d8d0ca;
+
+@define-color popover_bg_color #14121a;
+@define-color popover_fg_color #d8d0ca;
+
+@define-color sidebar_bg_color #0c0b10;
+@define-color sidebar_fg_color #cfc7c0;
+@define-color sidebar_backdrop_color #0a090d;
+@define-color sidebar_shade_color rgba(0, 0, 0, 0.35);
+
+@define-color secondary_sidebar_bg_color #0e0d12;
+@define-color secondary_sidebar_fg_color #cfc7c0;
+
+@define-color shade_color rgba(0, 0, 0, 0.45);
+@define-color scrollbar_outline_color rgba(181, 173, 168, 0.18);

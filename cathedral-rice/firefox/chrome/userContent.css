@@ -1,0 +1,51 @@
+/* Cathedral Gothic — Firefox userContent.css
+ * Dark obsidian new tab / home / blank pages with antique silver & crimson accents
+ */
+
+@-moz-document url("about:newtab"), url("about:home"), url("about:blank") {
+    :root {
+        --newtab-background-color: #0a090d !important;
+        --newtab-background-color-secondary: #14121a !important;
+        --newtab-text-primary-color: #d8d0ca !important;
+        --newtab-text-secondary-color: #9e9692 !important;
+        --newtab-primary-action-background: #7a1c24 !important;
+        --newtab-primary-action-background-dimmed: rgba(122, 28, 36, 0.45) !important;
+        --newtab-border-color: rgba(181, 173, 168, 0.16) !important;
+        --newtab-element-hover-color: rgba(122, 28, 36, 0.35) !important;
+    }
+
+    body {
+        background-color: #0a090d !important;
+        background-image:
+            radial-gradient(ellipse at 50% 0%, rgba(122, 28, 36, 0.12) 0%, transparent 55%),
+            radial-gradient(ellipse at 50% 100%, rgba(181, 173, 168, 0.06) 0%, transparent 60%) !important;
+        color: #d8d0ca !important;
+    }
+
+    .search-wrapper .search-handoff-button,
+    .search-wrapper input {
+        background-color: #121017 !important;
+        border: 1px solid rgba(181, 173, 168, 0.2) !important;
+        color: #f2ece8 !important;
+        box-shadow: 0 6px 22px rgba(0, 0, 0, 0.55) !important;
+    }
+
+    .search-wrapper .search-handoff-button:hover,
+    .search-wrapper input:focus {
+        border-color: #c94a56 !important;
+    }
+
+    .top-site-outer .tile {
+        background-color: #14121a !important;
+        border: 1px solid rgba(181, 173, 168, 0.14) !important;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45) !important;
+    }
+
+    .top-site-outer:hover .tile {
+        border-color: #c94a56 !important;
+    }
+
+    .logo-and-wordmark .wordmark {
+        filter: grayscale(100%) brightness(1.15) !important;
+    }
+}

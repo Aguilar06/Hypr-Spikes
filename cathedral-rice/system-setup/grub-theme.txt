@@ -1,0 +1,40 @@
+# Cathedral Gothic / Dark Chrome — GRUB Theme
+title-text: ""
+desktop-image: "background.png"
+desktop-color: "#0a090d"
+terminal-font: "Terminus Regular 18"
+terminal-left: "0"
+terminal-top: "0"
+terminal-width: "100%"
+terminal-height: "100%"
+terminal-border: "0"
+
+# Boot menu
++ boot_menu {
+  left = 18%
+  top = 38%
+  width = 64%
+  height = 48%
+  item_font = "Ubuntu Regular 20"
+  item_color = "#9e9692"
+  selected_item_color = "#f5efec"
+  icon_width = 36
+  icon_height = 36
+  item_icon_space = 16
+  item_height = 42
+  item_padding = 2
+  item_spacing = 10
+  selected_item_pixmap_style = "select_*.png"
+}
+
+# Countdown label
++ label {
+  left = 18%
+  top = 88%
+  width = 64%
+  align = "center"
+  id = "__timeout__"
+  text = "†  Iniciando en %d segundos  †"
+  color = "#c94a56"
+  font = "Ubuntu Regular 17"
+}

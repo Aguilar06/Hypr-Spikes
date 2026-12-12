@@ -1,0 +1,117 @@
+/* Cathedral Gothic — Firefox userChrome.css
+ * Obsidian (#0a090d), Deep Slate (#121017), Antique Silver (#d8d0ca), Oxblood Crimson (#7a1c24 / #c94a56)
+ */
+
+:root {
+    --cathedral-bg: #0a090d;
+    --cathedral-surface: #121017;
+    --cathedral-elevated: #17141e;
+    --cathedral-fg: #d8d0ca;
+    --cathedral-fg-bright: #f2ece8;
+    --cathedral-muted: #9e9692;
+    --cathedral-border: rgba(181, 173, 168, 0.14);
+    --cathedral-crimson: #7a1c24;
+    --cathedral-crimson-bright: #c94a56;
+
+    --lwt-accent-color: var(--cathedral-bg) !important;
+    --lwt-text-color: var(--cathedral-fg) !important;
+    --toolbar-bgcolor: var(--cathedral-surface) !important;
+    --toolbar-color: var(--cathedral-fg) !important;
+    --toolbar-field-background-color: #0d0c11 !important;
+    --toolbar-field-color: var(--cathedral-fg-bright) !important;
+    --toolbar-field-border-color: var(--cathedral-border) !important;
+    --toolbar-field-focus-background-color: #14121a !important;
+    --toolbar-field-focus-border-color: var(--cathedral-crimson-bright) !important;
+    --urlbar-box-bgcolor: var(--cathedral-elevated) !important;
+    --urlbar-box-text-color: var(--cathedral-fg) !important;
+    --arrowpanel-background: var(--cathedral-surface) !important;
+    --arrowpanel-color: var(--cathedral-fg) !important;
+    --arrowpanel-border-color: rgba(181, 173, 168, 0.22) !important;
+    --sidebar-background-color: var(--cathedral-bg) !important;
+    --sidebar-text-color: var(--cathedral-fg) !important;
+    --sidebar-border-color: var(--cathedral-border) !important;
+    --tab-selected-bgcolor: var(--cathedral-elevated) !important;
+    --tab-selected-textcolor: var(--cathedral-fg-bright) !important;
+    --tabs-border-color: var(--cathedral-border) !important;
+    --chrome-content-separator-color: var(--cathedral-border) !important;
+    --focus-outline-color: var(--cathedral-crimson-bright) !important;
+    --button-hover-bgcolor: rgba(122, 28, 36, 0.35) !important;
+    --button-active-bgcolor: rgba(122, 28, 36, 0.55) !important;
+}
+
+/* Titlebar & Tab strip */
+#navigator-toolbox,
+#titlebar,
+#TabsToolbar,
+#toolbar-menubar {
+    background-color: var(--cathedral-bg) !important;
+    color: var(--cathedral-fg) !important;
+}
+
+#nav-bar,
+#PersonalToolbar {
+    background-color: var(--cathedral-surface) !important;
+    border-bottom: 1px solid var(--cathedral-border) !important;
+}
+
+/* Tabs */
+.tabbrowser-tab .tab-background {
+    border-radius: 5px !important;
+    transition: background-color 140ms ease, border-color 140ms ease !important;
+}
+
+.tabbrowser-tab[selected="true"] .tab-background {
+    background: linear-gradient(180deg, rgba(122, 28, 36, 0.38) 0%, #16131c 45%, #14121a 100%) !important;
+    border: 1px solid rgba(181, 173, 168, 0.22) !important;
+    border-top: 2px solid var(--cathedral-crimson-bright) !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55) !important;
+}
+
+.tabbrowser-tab:hover:not([selected="true"]) .tab-background {
+    background-color: rgba(181, 173, 168, 0.08) !important;
+}
+
+.tab-label {
+    color: var(--cathedral-fg) !important;
+}
+
+.tabbrowser-tab[selected="true"] .tab-label {
+    color: var(--cathedral-fg-bright) !important;
+}
+
+/* URL Bar */
+#urlbar-background {
+    background-color: #0d0c11 !important;
+    border: 1px solid var(--cathedral-border) !important;
+    border-radius: 6px !important;
+}
+
+#urlbar[focused="true"] > #urlbar-background {
+    background-color: #14121a !important;
+    border-color: var(--cathedral-crimson-bright) !important;
+    box-shadow: 0 0 0 1px rgba(201, 74, 86, 0.35), 0 8px 24px rgba(0, 0, 0, 0.65) !important;
+}
+
+.urlbarView-row[selected] {
+    background-color: rgba(122, 28, 36, 0.55) !important;
+    color: var(--cathedral-fg-bright) !important;
+}
+
+/* Context menus & popups */
+menupopup {
+    --panel-background: var(--cathedral-surface) !important;
+    --panel-color: var(--cathedral-fg) !important;
+    --panel-border-color: rgba(181, 173, 168, 0.22) !important;
+}
+
+menuitem[_moz-menuactive="true"],
+menu[_moz-menuactive="true"] {
+    background-color: rgba(122, 28, 36, 0.6) !important;
+    color: var(--cathedral-fg-bright) !important;
+}
+
+/* Selection inside chrome */
+::selection {
+    background-color: var(--cathedral-crimson) !important;
+    color: var(--cathedral-fg-bright) !important;
+}

@@ -1,0 +1,76 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+    "type": "kitty-icat",
+    "source": "/home/bonga/dotfiles/img/logo.jpg",
+    "width": 26,
+    "height": 13,
+    "preserveAspectRatio": true,
+    "padding": {
+      "top": 1,
+      "left": 2,
+      "right": 3
+    }
+  },
+  "display": {
+    "separator": "  ·  ",
+    "color": {
+      "keys": "38;2;201;74;86",
+      "title": "38;2;232;226;220",
+      "separator": "38;2;110;102;112"
+    }
+  },
+  "modules": [
+    {
+      "type": "title",
+      "format": "{#38;2;201;74;86}✠ {#}{#1;38;2;232;226;220}{user-name}{#}{#38;2;140;132;138}@{#}{#38;2;181;173;168}{host-name}{#}"
+    },
+    {
+      "type": "custom",
+      "format": "{#38;2;92;48;52}───────────────────────────────{#}"
+    },
+    {
+      "type": "os",
+      "key": "OS      "
+    },
+    {
+      "type": "kernel",
+      "key": "Kernel  "
+    },
+    {
+      "type": "wm",
+      "key": "WM      "
+    },
+    {
+      "type": "shell",
+      "key": "Shell   "
+    },
+    {
+      "type": "terminal",
+      "key": "Term    "
+    },
+    {
+      "type": "cpu",
+      "key": "CPU     ",
+      "format": "{name}"
+    },
+    {
+      "type": "gpu",
+      "key": "GPU     ",
+      "format": "{name}"
+    },
+    {
+      "type": "memory",
+      "key": "Memoria "
+    },
+    {
+      "type": "uptime",
+      "key": "Activo  "
+    },
+    "break",
+    {
+      "type": "colors",
+      "symbol": "diamond"
+    }
+  ]
+}
