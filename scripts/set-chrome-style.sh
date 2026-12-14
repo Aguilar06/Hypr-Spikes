@@ -10,8 +10,8 @@
 #   7. SDDM                (Qt6/QML liquid-chrome cathedral login greeter + graded wallpaper)
 #
 # Usage:
-#   ./set-chrome-style.sh <chrome|dark_chrome|bordeaux|gold|cyber_pink|iridescent> [--force] [--no-reload] [--skip-border]
-#   ./set-chrome-style.sh --all [--force]   # Pre-render and cache all 6 styles across the entire suite
+#   ./set-chrome-style.sh <chrome|dark_chrome|bordeaux|gold|cyber_pink|iridescent|aubergine|dark_sapphire> [--force] [--no-reload] [--skip-border]
+#   ./set-chrome-style.sh --all [--force]   # Pre-render and cache all 8 styles across the entire suite
 
 set -euo pipefail
 
@@ -44,7 +44,7 @@ for arg in "$@"; do
     --skip-border)   SKIP_BORDER=1 ;;
     --all)           RENDER_ALL=1 ;;
     -h|--help)
-      echo "Uso: $0 <chrome|dark_chrome|bordeaux|gold|cyber_pink|iridescent> [--force] [--no-reload] [--skip-border]"
+      echo "Uso: $0 <chrome|dark_chrome|bordeaux|gold|cyber_pink|iridescent|aubergine|dark_sapphire> [--force] [--no-reload] [--skip-border]"
       echo "     $0 --all [--force]"
       exit 0
       ;;
@@ -64,8 +64,10 @@ normalize_style() {
     gold|oro)                       echo "gold" ;;
     cyber_pink|cyber-pink|pink)     echo "cyber_pink" ;;
     iridescent|holo|rainbow)        echo "iridescent" ;;
+    aubergine|aubergine_velvet|berenjena|purple|morado|violet) echo "aubergine" ;;
+    dark_sapphire|dark-sapphire|sapphire|zafiro|blue|azul)     echo "dark_sapphire" ;;
     *)
-      echo "Estilo desconocido: '${1}'. Opciones: chrome, dark_chrome, bordeaux, gold, cyber_pink, iridescent" >&2
+      echo "Estilo desconocido: '${1}'. Opciones: chrome, dark_chrome, bordeaux, gold, cyber_pink, iridescent, aubergine, dark_sapphire" >&2
       exit 1
       ;;
   esac
@@ -231,6 +233,12 @@ write_rofi_theme() {
     iridescent)
       fg_primary="#d2d6ee"; fg_selected="#f4f6ff"; fg_muted="#8c92b4"; fg_silver="#b4b8de"
       fg_urgent="#7de8ff"; accent="#5a36b8"; msg_border="#7c76c8"; msg_bg="rgba(16, 12, 28, 90%)" ;;
+    aubergine)
+      fg_primary="#d6c2d8"; fg_selected="#f4eaf6"; fg_muted="#947898"; fg_silver="#bfa4c2"
+      fg_urgent="#c67ec8"; accent="#5a245c"; msg_border="#6e3470"; msg_bg="rgba(22, 10, 24, 90%)" ;;
+    dark_sapphire)
+      fg_primary="#bfd0e8"; fg_selected="#e8f0fc"; fg_muted="#738ab0"; fg_silver="#9ab2d6"
+      fg_urgent="#6c9ef0"; accent="#143c8c"; msg_border="#254c96"; msg_bg="rgba(6, 16, 40, 90%)" ;;
   esac
 
   cat > "${ROFI_DIR}/theme.rasi" <<EOF
@@ -333,6 +341,18 @@ write_hyprlock_theme() {
       check_a="rgba(125, 232, 255, 0.94)"; check_b="rgba(182, 148, 255, 0.92)"
       fail_a="rgba(245, 86, 128, 0.96)"; fail_b="rgba(132, 34, 118, 0.96)"
       placeholder_hex="8e94b8"; fail_hex="ff7ea6"; caps_col="rgba(125, 232, 255, 0.94)" ;;
+    aubergine)
+      fg_bright="rgba(240, 228, 242, 0.96)"; fg_muted="rgba(196, 174, 198, 0.88)"; fg_dim="rgba(146, 120, 150, 0.68)"
+      accent_a="rgba(154, 78, 158, 0.78)"; accent_b="rgba(49, 20, 50, 0.94)"
+      check_a="rgba(204, 146, 208, 0.94)"; check_b="rgba(125, 52, 128, 0.92)"
+      fail_a="rgba(232, 92, 128, 0.96)"; fail_b="rgba(116, 24, 62, 0.96)"
+      placeholder_hex="947898"; fail_hex="e47e9e"; caps_col="rgba(207, 160, 210, 0.94)" ;;
+    dark_sapphire)
+      fg_bright="rgba(228, 236, 248, 0.96)"; fg_muted="rgba(168, 188, 220, 0.88)"; fg_dim="rgba(115, 138, 176, 0.68)"
+      accent_a="rgba(68, 126, 224, 0.78)"; accent_b="rgba(8, 37, 103, 0.94)"
+      check_a="rgba(126, 174, 245, 0.94)"; check_b="rgba(30, 82, 184, 0.92)"
+      fail_a="rgba(232, 82, 96, 0.96)"; fail_b="rgba(122, 26, 46, 0.96)"
+      placeholder_hex="738ab0"; fail_hex="ef7c88"; caps_col="rgba(140, 182, 245, 0.94)" ;;
   esac
 
   cat > "${HYPRLOCK_DIR}/theme.conf" <<EOF
@@ -438,7 +458,7 @@ apply_all_components() {
 }
 
 if [[ "${RENDER_ALL}" -eq 1 ]]; then
-  for st in chrome dark_chrome bordeaux gold cyber_pink iridescent; do
+  for st in chrome dark_chrome bordeaux gold cyber_pink iridescent aubergine dark_sapphire; do
     echo "✠ Pre-cacheando suite completa para '${st}'..."
     RELOAD_PREV="${RELOAD}"
     RELOAD=0
@@ -452,13 +472,13 @@ if [[ "${RENDER_ALL}" -eq 1 ]]; then
     RELOAD="${RELOAD_PREV}"
   done
   if [[ -z "${STYLE}" ]]; then
-    echo "✓ Los 6 estilos han sido pre-cacheados para toda la suite."
+    echo "✓ Los 8 estilos han sido pre-cacheados para toda la suite."
     exit 0
   fi
 fi
 
 if [[ -z "${STYLE}" ]]; then
-  echo "Uso: $0 <chrome|dark_chrome|bordeaux|gold|cyber_pink|iridescent> [--force] [--no-reload] [--skip-border]" >&2
+  echo "Uso: $0 <chrome|dark_chrome|bordeaux|gold|cyber_pink|iridescent|aubergine|dark_sapphire> [--force] [--no-reload] [--skip-border]" >&2
   exit 1
 fi
 

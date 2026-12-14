@@ -1,0 +1,11 @@
+[submodule "Hypr-chrome-border"]
+	path = Hypr-chrome-border
+	url = https://github.com/Aguilar06/Hypr-chrome-border.git
+
+[submodule "rofi-barroque"]
+	path = rofi-barroque
+	url = https://github.com/Aguilar06/rofi-barroque.git
+
+[submodule "waybarroque"]
+	path = waybarroque
+	url = https://github.com/Aguilar06/waybarroque.git

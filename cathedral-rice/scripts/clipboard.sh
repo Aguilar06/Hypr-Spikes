@@ -4,7 +4,8 @@
 
 set -euo pipefail
 
-THEME="/home/bonga/dotfiles/rofi-barroque/gothic-cathedral.rasi"
+DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+THEME="${DOTFILES_DIR}/rofi-barroque/gothic-cathedral.rasi"
 
 if ! command -v cliphist >/dev/null 2>&1; then
     notify-send -a "Portapapeles" "cliphist no instalado" \

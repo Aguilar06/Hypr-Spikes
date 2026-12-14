@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Installs and enables SDDM (pure Wayland via Weston kiosk + Qt6 QML) with the
+# Installs and enables SDDM (pure Wayland via KWin/Weston + Qt6 QML) with the
 # Cathedral Liquid Chrome theme, synced automatically with ~/dotfiles/scripts/set-chrome-style.sh.
 #
 # Usage:
@@ -26,8 +26,12 @@ if [[ "${1:-}" == "--test" ]]; then
   exec sddm-greeter-qt6 --test-mode --theme "${target}"
 fi
 
-echo "✠ 1/5 — Instalando SDDM y Weston (greeter Wayland puro, sin Xorg)..."
-sudo pacman -S --needed sddm weston qt6-wayland qt6-declarative qt6-svg
+echo "✠ 1/5 — Instalando dependencias de SDDM (greeter Wayland puro, sin Xorg)..."
+if command -v kwin_wayland >/dev/null 2>&1; then
+  sudo pacman -S --needed sddm qt6-wayland qt6-declarative qt6-svg
+else
+  sudo pacman -S --needed sddm weston qt6-wayland qt6-declarative qt6-svg
+fi
 
 echo "✠ 2/5 — Instalando fuentes góticas (Cinzel / Cormorant / EB Garamond) a nivel de sistema..."
 USER_FONTS="${HOME}/.local/share/fonts/cathedral-gothic"
@@ -57,7 +61,28 @@ chmod -R a+rX "${THEME_DST}"
 
 echo "✠ 5/5 — Configurando ${CONF_FILE} y habilitando sddm.service..."
 sudo mkdir -p "${CONF_DIR}"
-sudo tee "${CONF_FILE}" >/dev/null <<'EOF'
+CURSOR_THEME="Adwaita"
+if [[ -d "/usr/share/icons/Bibata-Modern-Classic" ]]; then
+  CURSOR_THEME="Bibata-Modern-Classic"
+fi
+
+if command -v kwin_wayland >/dev/null 2>&1; then
+  sudo tee "${CONF_FILE}" >/dev/null <<EOF
+[General]
+DisplayServer=wayland
+GreeterEnvironment=QT_WAYLAND_SHELL_INTEGRATION=layer-shell
+
+[Wayland]
+CompositorCommand=kwin_wayland --drm --no-lockscreen --no-global-shortcuts --locale1
+
+[Theme]
+Current=cathedral-chrome
+EnableAvatars=false
+CursorTheme=${CURSOR_THEME}
+CursorSize=24
+EOF
+else
+  sudo tee "${CONF_FILE}" >/dev/null <<EOF
 [General]
 DisplayServer=wayland
 
@@ -67,7 +92,10 @@ CompositorCommand=weston --shell=kiosk
 [Theme]
 Current=cathedral-chrome
 EnableAvatars=false
+CursorTheme=${CURSOR_THEME}
+CursorSize=24
 EOF
+fi
 
 sudo systemctl enable sddm.service
 

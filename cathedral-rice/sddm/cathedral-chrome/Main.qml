@@ -17,6 +17,8 @@ Rectangle {
         const s = rawStyle.trim().toLowerCase().replace(/-/g, "_");
         if (palettes[s]) return s;
         if (s === "bordeaux_velvet") return "bordeaux";
+        if (s === "aubergine_velvet" || s === "berenjena" || s === "purple" || s === "morado" || s === "violet") return "aubergine";
+        if (s === "sapphire" || s === "zafiro" || s === "blue" || s === "azul" || s === "cobalt") return "dark_sapphire";
         return "chrome";
     }
 
@@ -80,6 +82,26 @@ Rectangle {
             accentSoft:  "#7de8ff",
             accentGlow:  "#488e5cff",
             warnColor:   "#7de8ff"
+        },
+        aubergine: {
+            fgBright:    "#f0e4f2",
+            fgMain:      "#cdb8cf",
+            fgMuted:     "#9a7c9e",
+            fgDim:       "#68506c",
+            accent:      "#7d3480",
+            accentSoft:  "#c27ac4",
+            accentGlow:  "#507d3480",
+            warnColor:   "#cfa0d2"
+        },
+        dark_sapphire: {
+            fgBright:    "#e4ecf8",
+            fgMain:      "#b4c4de",
+            fgMuted:     "#7a91b8",
+            fgDim:       "#4c6186",
+            accent:      "#1e52b8",
+            accentSoft:  "#6c9ef0",
+            accentGlow:  "#501e52b8",
+            warnColor:   "#8cb6f5"
         }
     })
 
@@ -140,6 +162,12 @@ Rectangle {
             return;
         userIndex = (userIndex + delta + userModel.count) % userModel.count;
         passwordField.forceActiveFocus();
+    }
+
+    function cycleSession(delta) {
+        if (typeof sessionModel === "undefined" || sessionModel.count <= 1)
+            return;
+        sessionIndex = (sessionIndex + delta + sessionModel.count) % sessionModel.count;
     }
 
     Connections {
@@ -389,9 +417,50 @@ Rectangle {
                     focus: true
                     enabled: !root.loggingIn
 
-                    Keys.onReturnPressed: root.attemptLogin()
-                    Keys.onEnterPressed: root.attemptLogin()
-                    Keys.onEscapePressed: {
+                    Keys.onPressed: (event) => {
+                        if (root.loggingIn)
+                            return;
+                        if (event.key === Qt.Key_F2 || (event.key === Qt.Key_S && (event.modifiers & Qt.AltModifier))) {
+                            root.sessionPopupOpen = !root.sessionPopupOpen;
+                            event.accepted = true;
+                        } else if (event.key === Qt.Key_Tab) {
+                            root.sessionPopupOpen = true;
+                            root.cycleSession(1);
+                            event.accepted = true;
+                        } else if (event.key === Qt.Key_Backtab) {
+                            root.sessionPopupOpen = true;
+                            root.cycleSession(-1);
+                            event.accepted = true;
+                        } else if (root.sessionPopupOpen && event.key === Qt.Key_Up) {
+                            root.cycleSession(-1);
+                            event.accepted = true;
+                        } else if (root.sessionPopupOpen && event.key === Qt.Key_Down) {
+                            root.cycleSession(1);
+                            event.accepted = true;
+                        }
+                    }
+                    Keys.onReturnPressed: (event) => {
+                        if (root.sessionPopupOpen) {
+                            root.sessionPopupOpen = false;
+                            event.accepted = true;
+                            return;
+                        }
+                        root.attemptLogin();
+                    }
+                    Keys.onEnterPressed: (event) => {
+                        if (root.sessionPopupOpen) {
+                            root.sessionPopupOpen = false;
+                            event.accepted = true;
+                            return;
+                        }
+                        root.attemptLogin();
+                    }
+                    Keys.onEscapePressed: (event) => {
+                        if (root.sessionPopupOpen) {
+                            root.sessionPopupOpen = false;
+                            event.accepted = true;
+                            return;
+                        }
                         passwordField.text = "";
                         root.errorMessage = "";
                     }

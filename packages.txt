@@ -1,0 +1,59 @@
+# hyper-spikes — Dependencias Arch / CachyOS
+# Instaladas automáticamente por ./install.sh (salvo con --no-pkgs)
+
+# --- Compositor y entorno Hyprland ---
+hyprland
+hyprpaper
+hyprlock
+hypridle
+xdg-desktop-portal-hyprland
+xdg-desktop-portal-gtk
+
+# --- Barra, lanzador y notificaciones ---
+waybar
+quickshell
+rofi
+libnotify
+
+# --- Terminal, shell y monitoreo ---
+kitty
+fish
+fastfetch
+btop
+
+# --- Archivos, capturas, portapapeles y utilidades ---
+thunar
+grim
+slurp
+satty
+wl-clipboard
+wl-clip-persist
+cliphist
+jq
+playerctl
+pavucontrol
+brightnessctl
+ddcutil
+xdg-user-dirs
+
+# --- Apariencia (GTK / Qt / iconos / fuentes) ---
+adw-gtk-theme
+papirus-icon-theme
+bibata-cursor-theme
+qt5ct
+qt6ct
+nwg-look
+ttf-meslo-nerd
+noto-fonts
+noto-fonts-emoji
+
+# --- Compilación del plugin y renderizadores 3D ---
+base-devel
+pkgconf
+cairo
+mesa
+pixman
+libdrm
+ffmpeg
+curl
+git

@@ -58,7 +58,7 @@ static inline double tonemap(double x) {
     return clampd((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0);
 }
 
-enum class FinishStyle { Chrome, DarkChrome, CyberPink, Iridescent, Gold, Bordeaux };
+enum class FinishStyle { Chrome, DarkChrome, CyberPink, Iridescent, Gold, Bordeaux, Aubergine, DarkSapphire };
 
 static FinishStyle parseStyle(const std::string& s) {
     if (s == "dark_chrome" || s == "dark-chrome")
@@ -71,27 +71,35 @@ static FinishStyle parseStyle(const std::string& s) {
         return FinishStyle::Gold;
     if (s == "bordeaux" || s == "bordeaux_velvet")
         return FinishStyle::Bordeaux;
+    if (s == "aubergine" || s == "aubergine_velvet" || s == "berenjena" || s == "purple" || s == "morado")
+        return FinishStyle::Aubergine;
+    if (s == "dark_sapphire" || s == "dark-sapphire" || s == "sapphire" || s == "zafiro" || s == "blue" || s == "azul")
+        return FinishStyle::DarkSapphire;
     return FinishStyle::Chrome;
 }
 
 static Vec3 styleAccentEdge(FinishStyle st) {
     switch (st) {
-        case FinishStyle::Bordeaux:   return {0.42, 0.075, 0.105};
-        case FinishStyle::Gold:       return {0.38, 0.25, 0.055};
-        case FinishStyle::CyberPink:  return {0.42, 0.055, 0.29};
-        case FinishStyle::Iridescent: return {0.20, 0.08, 0.38};
-        case FinishStyle::DarkChrome: return {0.30, 0.040, 0.058};
-        default:                      return {0.35, 0.044, 0.065};
+        case FinishStyle::Bordeaux:     return {0.42, 0.075, 0.105};
+        case FinishStyle::Gold:         return {0.38, 0.25, 0.055};
+        case FinishStyle::CyberPink:    return {0.42, 0.055, 0.29};
+        case FinishStyle::Iridescent:   return {0.20, 0.08, 0.38};
+        case FinishStyle::Aubergine:    return {0.28, 0.095, 0.30};
+        case FinishStyle::DarkSapphire: return {0.04, 0.145, 0.40};
+        case FinishStyle::DarkChrome:   return {0.30, 0.040, 0.058};
+        default:                        return {0.35, 0.044, 0.065};
     }
 }
 
 static Vec3 styleGemBright(FinishStyle st) {
     switch (st) {
-        case FinishStyle::Bordeaux:   return {0.92, 0.16, 0.24};
-        case FinishStyle::Gold:       return {1.00, 0.78, 0.20};
-        case FinishStyle::CyberPink:  return {1.00, 0.18, 0.68};
-        case FinishStyle::Iridescent: return {0.42, 0.85, 1.00};
-        default:                      return {0.96, 0.12, 0.18};
+        case FinishStyle::Bordeaux:     return {0.92, 0.16, 0.24};
+        case FinishStyle::Gold:         return {1.00, 0.78, 0.20};
+        case FinishStyle::CyberPink:    return {1.00, 0.18, 0.68};
+        case FinishStyle::Iridescent:   return {0.42, 0.85, 1.00};
+        case FinishStyle::Aubergine:    return {0.66, 0.24, 0.68};
+        case FinishStyle::DarkSapphire: return {0.14, 0.42, 0.92};
+        default:                        return {0.96, 0.12, 0.18};
     }
 }
 
@@ -163,6 +171,24 @@ static Vec3 sampleStudioEnv(const Vec3& R, FinishStyle style) {
         col                 = mix3(col, Vec3{0.96, 0.48, 0.52}, peak * 0.45);
         col                 = col + Vec3{0.34, 0.08, 0.11} * (sb1 * 0.22 + ring * 0.20);
         col                 = col + Vec3{0.26, 0.09, 0.13} * (sb2 * 0.20);
+    } else if (style == FinishStyle::Aubergine) {
+        double lum           = 0.2126 * col.x + 0.7152 * col.y + 0.0722 * col.z;
+        Vec3   aubergineBase = {lum * 0.32 + 0.022, lum * 0.11 + 0.007, lum * 0.34 + 0.024};
+        double midSheen      = smoothstep(0.32, 1.08, lum);
+        double peak          = smoothstep(1.10, 1.85, lum);
+        col                  = mix3(aubergineBase, Vec3{0.44, 0.16, 0.46}, midSheen * 0.42);
+        col                  = mix3(col, Vec3{0.82, 0.54, 0.86}, peak * 0.46);
+        col                  = col + Vec3{0.28, 0.09, 0.30} * (sb1 * 0.24 + ring * 0.22);
+        col                  = col + Vec3{0.22, 0.08, 0.26} * (sb2 * 0.20);
+    } else if (style == FinishStyle::DarkSapphire) {
+        double lum          = 0.2126 * col.x + 0.7152 * col.y + 0.0722 * col.z;
+        Vec3   sapphireBase = {lum * 0.055 + 0.004, lum * 0.19 + 0.014, lum * 0.52 + 0.038};
+        double midSheen     = smoothstep(0.32, 1.08, lum);
+        double peak         = smoothstep(1.10, 1.85, lum);
+        col                 = mix3(sapphireBase, Vec3{0.08, 0.27, 0.68}, midSheen * 0.44);
+        col                 = mix3(col, Vec3{0.48, 0.68, 0.98}, peak * 0.48);
+        col                 = col + Vec3{0.06, 0.22, 0.56} * (sb1 * 0.24 + ring * 0.22);
+        col                 = col + Vec3{0.08, 0.24, 0.48} * (sb2 * 0.20);
     }
     return col;
 }

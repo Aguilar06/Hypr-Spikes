@@ -1,0 +1,14 @@
+# Compiled native binaries (auto-recompiled by scripts/set-chrome-style.sh)
+scripts/grade-wallpapers
+scripts/render-chrome-suite
+
+# Temporary / backup files
+*.bak
+*.bak-*
+*.orig
+*.swp
+*~
+.DS_Store
+
+# Generated wallpaper source cache
+img/themes/_src/

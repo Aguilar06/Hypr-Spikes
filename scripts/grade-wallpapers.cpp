@@ -1,6 +1,6 @@
 // Physically-Based Metallic Wallpaper Grader for the Liquid-Chrome Suite
 // Transforms monochrome silver/chrome wallpapers (desktop w.jpg & lock m.jpg) into
-// matching metallic finishes (chrome, dark_chrome, bordeaux, gold, cyber_pink, iridescent)
+// matching metallic finishes (chrome, dark_chrome, bordeaux, gold, cyber_pink, iridescent, aubergine, dark_sapphire)
 // using the exact transfer curves of Hypr-chrome-border + Sobel surface-curvature normals.
 //
 // Build:
@@ -37,7 +37,7 @@ static inline double smoothstep(double e0, double e1, double x) {
     return t * t * (3.0 - 2.0 * t);
 }
 
-enum class FinishStyle { Chrome, DarkChrome, Bordeaux, Gold, CyberPink, Iridescent };
+enum class FinishStyle { Chrome, DarkChrome, Bordeaux, Gold, CyberPink, Iridescent, Aubergine, DarkSapphire };
 
 static FinishStyle parseStyle(const std::string& s) {
     if (s == "dark_chrome" || s == "dark-chrome") return FinishStyle::DarkChrome;
@@ -45,6 +45,8 @@ static FinishStyle parseStyle(const std::string& s) {
     if (s == "gold") return FinishStyle::Gold;
     if (s == "cyber_pink" || s == "cyber-pink") return FinishStyle::CyberPink;
     if (s == "iridescent") return FinishStyle::Iridescent;
+    if (s == "aubergine" || s == "aubergine_velvet" || s == "berenjena" || s == "purple" || s == "morado") return FinishStyle::Aubergine;
+    if (s == "dark_sapphire" || s == "dark-sapphire" || s == "sapphire" || s == "zafiro" || s == "blue" || s == "azul") return FinishStyle::DarkSapphire;
     return FinishStyle::Chrome;
 }
 
@@ -167,6 +169,22 @@ int main(int argc, char** argv) {
                 Vec3   oil = {lum * (0.28 + 1.25 * iri.x), lum * (0.28 + 1.25 * iri.y), lum * (0.28 + 1.25 * iri.z)};
                 double pk  = smoothstep(0.76, 0.99, lum);
                 col        = mix3(oil, {0.96, 0.97, 1.00}, pk * 0.62);
+            } else if (style == FinishStyle::Aubergine) {
+                // Aubergine Velvet (#311432): deep dark eggplant-plum metal with velvety plum sheen & muted lilac peaks
+                double l   = std::pow(lum, 1.05);
+                Vec3   bas = {l * 0.50, l * 0.18, l * 0.52};
+                double mid = smoothstep(0.24, 0.74, lum);
+                double pk  = smoothstep(0.72, 0.98, lum);
+                col = mix3(bas, {0.48, 0.18, 0.50}, mid * 0.46);
+                col = mix3(col, {0.84, 0.62, 0.86}, pk * 0.72);
+            } else if (style == FinishStyle::DarkSapphire) {
+                // Dark Sapphire (#082567): deep abyssal navy-sapphire metal with royal cobalt sheen & steel-azure peaks
+                double l   = std::pow(lum, 1.02);
+                Vec3   bas = {l * 0.07, l * 0.27, l * 0.74};
+                double mid = smoothstep(0.24, 0.74, lum);
+                double pk  = smoothstep(0.72, 0.98, lum);
+                col = mix3(bas, {0.09, 0.30, 0.74}, mid * 0.48);
+                col = mix3(col, {0.56, 0.74, 0.98}, pk * 0.74);
             }
 
             col = col * metalMask;
